@@ -1,0 +1,51 @@
+{
+  "sampleKind": "csv",
+  "sampleFile": "sample.csv",
+  "column": "사업자번호",
+  "sampleCsv": "사업자번호,메모\r\n1234567890,행1\r\n",
+  "sampleValues": [
+    "1234567890"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/venture_biz_info": {
+      "ic_id": 1,
+      "type": 6,
+      "result": {
+        "name": "㈜예시",
+        "owner": "홍길동",
+        "type": "컴퓨터 프로그래밍 서비스업",
+        "main_product": "영상 분석 소프트웨어",
+        "venture_info": [
+          {
+            "type": "연구개발유형",
+            "exp_date": "2024-07-29 ~ 2027-07-28"
+          }
+        ]
+      },
+      "cost": 40
+    }
+  },
+  "expect": {
+    "기업명": "㈜예시",
+    "확인 유형": "연구개발유형"
+  },
+  "expectedRows": [
+    {
+      "입력값": "1234567890",
+      "기업명": "㈜예시",
+      "대표": "홍길동",
+      "업종": "컴퓨터 프로그래밍 서비스업",
+      "주요 제품": "영상 분석 소프트웨어",
+      "확인 유형": "연구개발유형",
+      "유효기간": "2024-07-29 ~ 2027-07-28",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/venture_biz_info"
+  ],
+  "expectedFirstParams": {
+    "biz_no": "1234567890"
+  }
+}

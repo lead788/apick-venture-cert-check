@@ -1,0 +1,68 @@
+{
+  "id": "apick-venture-cert-check",
+  "bin": "venture-cert-check",
+  "title": "벤처기업 확인 조회",
+  "description": "사업자번호로 벤처기업 확인 정보(유형·유효기간·주요 제품)를 조회해 표로 정리합니다.",
+  "usage": "<파일.csv|값...>",
+  "input": {
+    "type": "csv",
+    "column": "사업자번호",
+    "alias": [],
+    "normalize": "bizno10"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/venture_biz_info",
+      "params": {
+        "biz_no": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "기업명",
+      "path": [
+        "result.name"
+      ]
+    },
+    {
+      "name": "대표",
+      "path": [
+        "result.owner"
+      ]
+    },
+    {
+      "name": "업종",
+      "path": [
+        "result.type"
+      ]
+    },
+    {
+      "name": "주요 제품",
+      "path": [
+        "result.main_product"
+      ]
+    },
+    {
+      "name": "확인 유형",
+      "path": [
+        "result.venture_info.0.type"
+      ]
+    },
+    {
+      "name": "유효기간",
+      "path": [
+        "result.venture_info.0.exp_date"
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "type": "unique",
+      "col": "확인 유형",
+      "title": "유형 수"
+    }
+  ]
+}
